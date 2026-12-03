@@ -86,6 +86,7 @@ export const addLectures = TryCatch(async (req, res) => {
         .status(409)
         .json({ message: "Course was removed during upload" });
     }
+    await unlink(req.file.path);
     res.status(201).json({
       message: "Lecture Added",
       lecture: {
